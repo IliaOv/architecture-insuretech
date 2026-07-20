@@ -1,0 +1,32 @@
+"""
+GraphQL-схема сервиса client-info.
+Эквивалент REST API /v1/clients/{id}, /documents, /relatives.
+"""
+
+type Client {
+  id: ID!
+  name: String
+  age: Int
+  documents: [Document!]!
+  relatives: [Relative!]!
+}
+
+type Document {
+  id: ID!
+  type: String
+  number: String
+  issueDate: String
+  expiryDate: String
+}
+
+type Relative {
+  id: ID!
+  relationType: String
+  name: String
+  age: Int
+}
+
+type Query {
+  """Получить клиента по ID (GET /clients/{id})"""
+  client(id: ID!): Client
+}
